@@ -8,7 +8,7 @@ description:
   human:
     en_US: "A person's verified work email, from name + company or a LinkedIn URL."
     zh_Hans: "查找已验证的工作邮箱"
-  llm: "Finds a person's VERIFIED work email, or not found, never a guess. Modes: \"email\" (name + company domain); \"company\" (name + company NAME, resolved to its domain first); \"linkedin\" (LinkedIn profile url) for search_leads / find_employees rows. Billed per completed lookup (live prices in get_account); a completed miss is charged, an outage is free, an address the workspace already bought is free. If it answers `searching`, call again with the same arguments after retry_after_seconds; nothing is charged until the answer is delivered."
+  llm: "Finds a person's VERIFIED work email, or not found, never a guess. Modes: \"email\" (name + company domain); \"company\" (name + company NAME, resolved to its domain first); \"linkedin\" (LinkedIn profile url) for search_leads / find_employees rows. status \"risky\" = unverified: the domain accepts any address; the source named it at highest confidence. Billed per completed lookup (live prices in get_account); a completed miss is charged (free if an address was found but not confirmed), an outage is free, an address the workspace already bought is free. If it answers `searching`, call again with the same arguments after retry_after_seconds; nothing is charged until the answer is delivered. For several people use find_email_batch."
 parameters:
   - name: mode
     type: select

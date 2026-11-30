@@ -17,7 +17,7 @@ import requests
 
 MCP_URL = "https://app.loice.ai/mcp"
 PROTOCOL_VERSION = "2025-06-18"
-USER_AGENT = "loice-dify-plugin/0.0.1"
+USER_AGENT = "loice-dify-plugin/0.0.2"
 # Long enough for wait_seconds (25 s) plus the server's own work; a lookup never hangs a workflow.
 TIMEOUT_SECONDS = 60
 
@@ -53,6 +53,38 @@ def split_list(value: Any) -> list[str]:
             pass
     parts = text.replace("\r", "\n").replace(";", "\n").split("\n")
     return [part.strip() for part in parts if part.strip()]
+
+
+def json_objects(value: Any, field: str) -> list[dict[str, Any]]:
+    """A field that holds several objects (batch items, contacts): a JSON array of objects.
+
+    Dify has no array-of-objects parameter, so the app or agent passes the array as JSON text.
+    A malformed value fails here, before anything is sent or charged.
+    """
+    if _blank(value):
+        return []
+    parsed = value
+    if isinstance(value, str):
+        try:
+            parsed = json.loads(value)
+        except ValueError as exc:
+            raise LoiceError(f"{field} must be a JSON array of objects. Nothing was sent or charged.") from exc
+    if isinstance(parsed, dict):
+        parsed = [parsed]
+    if not isinstance(parsed, list) or not all(isinstance(item, dict) for item in parsed):
+        raise LoiceError(f"{field} must be a JSON array of objects. Nothing was sent or charged.")
+    return [_compact(item) for item in parsed]
+
+
+def _renamed(item: dict[str, Any], names: dict[str, str]) -> dict[str, Any]:
+    return {names.get(key, key): value for key, value in item.items()}
+
+
+def _enrich_items(value: Any) -> list[dict[str, Any]]:
+    """enrich_email_batch items: JSON objects, or plain addresses separated by ';' or new lines."""
+    if isinstance(value, str) and value.strip() and not value.strip().startswith(("[", "{")):
+        return [{"email": email} for email in split_list(value)]
+    return json_objects(value, "items")
 
 
 def _int(value: Any) -> int | None:
@@ -106,6 +138,7 @@ def _search_leads(p: dict[str, Any]) -> dict[str, Any]:
         "filters": filters,
         "count": _int(p.get("count")),
         "continue_from_run_id": p.get("continue_from_run_id"),
+        "include_emails": _bool(p.get("include_emails")),
         **_billing(p),
     }
 
@@ -119,7 +152,13 @@ def _find_employees(p: dict[str, Any]) -> dict[str, Any]:
             "location": split_list(p.get("location")),
         }
     )
-    return {"company": p.get("company"), "count": _int(p.get("count")), "filters": filters, **_billing(p)}
+    return {
+        "company": p.get("company"),
+        "count": _int(p.get("count")),
+        "filters": filters,
+        "include_emails": _bool(p.get("include_emails")),
+        **_billing(p),
+    }
 
 
 def _wait(p: dict[str, Any], key: str) -> dict[str, Any]:
@@ -137,8 +176,31 @@ ARGUMENTS = {
     "list_lead_lists": lambda p: {"query": p.get("query"), "page": _int(p.get("page"))},
     "add_to_lead_list": lambda p: {
         "result_ids": split_list(p.get("result_ids")),
+        "contacts": json_objects(p.get("contacts"), "contacts"),
         "list_id": p.get("list_id"),
         "new_list_name": p.get("new_list_name"),
+    },
+    "create_lead_list": lambda p: {"name": p.get("name"), "description": p.get("description")},
+    "get_lead_list": lambda p: {"list_id": p.get("list_id")},
+    "rename_lead_list": lambda p: {
+        "list_id": p.get("list_id"),
+        "name": p.get("name"),
+        "description": p.get("description"),
+    },
+    "delete_lead_list": lambda p: {
+        "list_id": p.get("list_id"),
+        "name": p.get("name"),
+        "confirm": _bool(p.get("confirm")),
+    },
+    "remove_from_lead_list": lambda p: {
+        "list_id": p.get("list_id"),
+        "member_ids": split_list(p.get("member_ids")),
+        "confirm": _bool(p.get("confirm")),
+    },
+    "empty_lead_list": lambda p: {
+        "list_id": p.get("list_id"),
+        "name": p.get("name"),
+        "confirm": _bool(p.get("confirm")),
     },
     "find_email": lambda p: {
         "mode": p.get("mode"),
@@ -153,6 +215,21 @@ ARGUMENTS = {
         "lastName": p.get("last_name"),
         "company": p.get("company"),
         **_billing(p),
+    },
+    "find_email_batch": lambda p: {
+        "items": json_objects(p.get("items"), "items"),
+        "dry_run": _bool(p.get("dry_run")),
+    },
+    "enrich_email_batch": lambda p: {
+        "items": _enrich_items(p.get("items")),
+        "dry_run": _bool(p.get("dry_run")),
+    },
+    "find_linkedin_profile_batch": lambda p: {
+        "items": [
+            _renamed(item, {"first_name": "firstName", "last_name": "lastName"})
+            for item in json_objects(p.get("items"), "items")
+        ],
+        "dry_run": _bool(p.get("dry_run")),
     },
 }
 

@@ -8,7 +8,7 @@ description:
   human:
     en_US: "Find B2B people by title, company, location, industry, seniority and more."
     zh_Hans: "搜索潜在客户"
-  llm: "Finds people by job title, company, location, headcount, industry, seniority, function or keywords, delivering up to `count` as a background run. Billed per lead DELIVERED (none delivered = free; live price in get_account). Returns a run_id at once: poll get_run, read rows with get_results (25 per page), save with add_to_lead_list. dry_run: true quotes the maximum. One run per workspace at a time; for more rows page or use continue_from_run_id, never search again. At least one filter is required unless continue_from_run_id is given. Several values: separate them with ';' or new lines, or pass a JSON array."
+  llm: "Finds people by job title, company, location, headcount, industry, seniority, function or keywords, delivering up to `count` as a background run. Billed per lead DELIVERED (none delivered = free), plus per work email with include_emails (live prices in get_account). Returns a run_id at once: poll get_run, read rows with get_results (25 per page), save with add_to_lead_list. dry_run: true quotes the maximum. One run per workspace at a time; for more rows page or use continue_from_run_id, never search again. At least one filter is required unless continue_from_run_id is given. Several values: separate them with ';' or new lines, or pass a JSON array."
 parameters:
   - name: job_title
     type: string
@@ -141,6 +141,17 @@ parameters:
       en_US: "Continue a finished run (\"more like this\"): never re-delivers or re-charges its leads."
       zh_Hans: "Continue a finished run (\"more like this\"): never re-delivers or re-charges its leads."
     llm_description: "Continue a finished run (\"more like this\"): never re-delivers or re-charges its leads."
+    form: llm
+  - name: include_emails
+    type: boolean
+    required: false
+    label:
+      en_US: "Include work emails"
+      zh_Hans: "包含工作邮箱"
+    human_description:
+      en_US: "Also find each delivered person's verified work email (charged per email found; live price in get_account)."
+      zh_Hans: "Also find each delivered person's verified work email (charged per email found; live price in get_account)."
+    llm_description: "Also find each delivered person's verified work email (charged per email found; live price in get_account)."
     form: llm
   - name: dry_run
     type: boolean

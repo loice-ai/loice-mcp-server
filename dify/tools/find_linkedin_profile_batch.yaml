@@ -1,0 +1,37 @@
+identity:
+  name: find_linkedin_profile_batch
+  author: loice
+  label:
+    en_US: "Find LinkedIn profiles (batch)"
+    zh_Hans: "批量查找 LinkedIn 资料"
+description:
+  human:
+    en_US: "Up to 10 find_linkedin_profile lookups in one call."
+    zh_Hans: "批量查找 LinkedIn 资料"
+  llm: "Up to 10 find_linkedin_profile lookups in one call. items is a JSON array; each item takes first_name, last_name and optionally company (firstName / lastName also work), optionally with its own idempotency_key. Each item is charged and replayed as its own find_linkedin_profile call (live price in get_account). results[i] answers items[i]: that result with its billing, or its error; re-send only those. dry_run quotes the total."
+parameters:
+  - name: items
+    type: string
+    required: true
+    label:
+      en_US: "Items"
+      zh_Hans: "条目"
+    human_description:
+      en_US: "1-10 people. A JSON array of objects. Each has first_name, last_name and optionally company."
+      zh_Hans: "1-10 people. A JSON array of objects. Each has first_name, last_name and optionally company."
+    llm_description: "1-10 people. A JSON array of objects. Each has first_name, last_name and optionally company."
+    form: llm
+  - name: dry_run
+    type: boolean
+    required: false
+    label:
+      en_US: "Dry run"
+      zh_Hans: "仅报价"
+    human_description:
+      en_US: "Quote only: returns the exact price and charges nothing."
+      zh_Hans: "Quote only: returns the exact price and charges nothing."
+    llm_description: "Quote only: returns the exact price and charges nothing."
+    form: llm
+extra:
+  python:
+    source: tools/find_linkedin_profile_batch.py

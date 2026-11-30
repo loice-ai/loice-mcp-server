@@ -1,0 +1,48 @@
+identity:
+  name: empty_lead_list
+  author: loice
+  label:
+    en_US: "Empty a lead list"
+    zh_Hans: "清空潜在客户列表"
+description:
+  human:
+    en_US: "Removes every person from a lead list; the list stays."
+    zh_Hans: "清空潜在客户列表"
+  llm: "Removes every person from a lead list; the list stays. Ask the user first, then pass confirm: true and name, the list's exact current name. Free."
+parameters:
+  - name: list_id
+    type: string
+    required: true
+    label:
+      en_US: "List ID"
+      zh_Hans: "列表 ID"
+    human_description:
+      en_US: "The lead list's id (list_lead_lists)."
+      zh_Hans: "The lead list's id (list_lead_lists)."
+    llm_description: "The lead list's id (list_lead_lists)."
+    form: llm
+  - name: name
+    type: string
+    required: false
+    label:
+      en_US: "List name"
+      zh_Hans: "列表名称"
+    human_description:
+      en_US: "The list's exact current name, as a second confirmation."
+      zh_Hans: "The list's exact current name, as a second confirmation."
+    llm_description: "The list's exact current name, as a second confirmation."
+    form: llm
+  - name: confirm
+    type: boolean
+    required: false
+    label:
+      en_US: "Confirm"
+      zh_Hans: "确认"
+    human_description:
+      en_US: "Pass true only after the user said yes to this change."
+      zh_Hans: "Pass true only after the user said yes to this change."
+    llm_description: "Pass true only after the user said yes to this change."
+    form: llm
+extra:
+  python:
+    source: tools/empty_lead_list.py

@@ -8,7 +8,7 @@ description:
   human:
     en_US: "The person and company behind an email address."
     zh_Hans: "邮箱信息补全"
-  llm: "Turns an email address into the person and company behind it (name, title, employer, LinkedIn, company profile), from sources that state them. Billed per completed lookup, found or not (live price in get_account); a provider outage is free."
+  llm: "Turns an email address into the person and company behind it (name, title, employer, LinkedIn, company profile), from sources that state them. Billed per completed lookup, found or not (live price in get_account); a provider outage is free. For several addresses use enrich_email_batch."
 parameters:
   - name: email
     type: string

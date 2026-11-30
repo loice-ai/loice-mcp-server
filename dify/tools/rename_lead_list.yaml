@@ -1,0 +1,48 @@
+identity:
+  name: rename_lead_list
+  author: loice
+  label:
+    en_US: "Rename a lead list"
+    zh_Hans: "重命名潜在客户列表"
+description:
+  human:
+    en_US: "Changes a lead list's name and/or description."
+    zh_Hans: "重命名潜在客户列表"
+  llm: "Changes a lead list's name and/or description. Free."
+parameters:
+  - name: list_id
+    type: string
+    required: true
+    label:
+      en_US: "List ID"
+      zh_Hans: "列表 ID"
+    human_description:
+      en_US: "The lead list's id (list_lead_lists)."
+      zh_Hans: "The lead list's id (list_lead_lists)."
+    llm_description: "The lead list's id (list_lead_lists)."
+    form: llm
+  - name: name
+    type: string
+    required: false
+    label:
+      en_US: "New name"
+      zh_Hans: "新名称"
+    human_description:
+      en_US: "The new name."
+      zh_Hans: "The new name."
+    llm_description: "The new name."
+    form: llm
+  - name: description
+    type: string
+    required: false
+    label:
+      en_US: "Description"
+      zh_Hans: "描述"
+    human_description:
+      en_US: "The new description."
+      zh_Hans: "The new description."
+    llm_description: "The new description."
+    form: llm
+extra:
+  python:
+    source: tools/rename_lead_list.py
