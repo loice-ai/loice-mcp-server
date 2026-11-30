@@ -1,0 +1,37 @@
+identity:
+  name: find_email_batch
+  author: loice
+  label:
+    en_US: "Find work emails (batch)"
+    zh_Hans: "批量查找工作邮箱"
+description:
+  human:
+    en_US: "Up to 10 find_email lookups in one call."
+    zh_Hans: "批量查找工作邮箱"
+  llm: "Up to 10 find_email lookups in one call. items is a JSON array; each item takes find_email's arguments, e.g. [{\"mode\":\"linkedin\",\"url\":\"https://www.linkedin.com/in/...\"},{\"mode\":\"email\",\"name\":\"Jane Doe\",\"company\":\"acme.io\"}], optionally with its own idempotency_key. Each item is charged and replayed as its own find_email call (live prices in get_account). results[i] answers items[i]: that result with its billing, or its error; re-send only those. dry_run quotes the total."
+parameters:
+  - name: items
+    type: string
+    required: true
+    label:
+      en_US: "Items"
+      zh_Hans: "条目"
+    human_description:
+      en_US: "1-10 lookups. A JSON array of objects. Each takes find_email's arguments: mode, name, company, url."
+      zh_Hans: "1-10 lookups. A JSON array of objects. Each takes find_email's arguments: mode, name, company, url."
+    llm_description: "1-10 lookups. A JSON array of objects. Each takes find_email's arguments: mode, name, company, url."
+    form: llm
+  - name: dry_run
+    type: boolean
+    required: false
+    label:
+      en_US: "Dry run"
+      zh_Hans: "仅报价"
+    human_description:
+      en_US: "Quote only: returns the exact price and charges nothing."
+      zh_Hans: "Quote only: returns the exact price and charges nothing."
+    llm_description: "Quote only: returns the exact price and charges nothing."
+    form: llm
+extra:
+  python:
+    source: tools/find_email_batch.py

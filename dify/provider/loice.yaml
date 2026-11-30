@@ -35,9 +35,18 @@ tools:
   - tools/get_results.yaml
   - tools/list_lead_lists.yaml
   - tools/add_to_lead_list.yaml
+  - tools/create_lead_list.yaml
+  - tools/get_lead_list.yaml
+  - tools/rename_lead_list.yaml
+  - tools/delete_lead_list.yaml
+  - tools/remove_from_lead_list.yaml
+  - tools/empty_lead_list.yaml
   - tools/find_email.yaml
   - tools/enrich_email.yaml
   - tools/find_linkedin_profile.yaml
+  - tools/find_email_batch.yaml
+  - tools/enrich_email_batch.yaml
+  - tools/find_linkedin_profile_batch.yaml
 
 
 extra:

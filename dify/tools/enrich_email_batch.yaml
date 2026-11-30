@@ -1,0 +1,37 @@
+identity:
+  name: enrich_email_batch
+  author: loice
+  label:
+    en_US: "Enrich emails (batch)"
+    zh_Hans: "批量邮箱信息补全"
+description:
+  human:
+    en_US: "Up to 10 enrich_email lookups in one call."
+    zh_Hans: "批量邮箱信息补全"
+  llm: "Up to 10 enrich_email lookups in one call. items is a JSON array of {\"email\": \"...\"} objects (optionally with idempotency_key), or a list of addresses separated by ';' or new lines. Each item is charged and replayed as its own enrich_email call (live price in get_account). results[i] answers items[i]: that result with its billing, or its error; re-send only those. dry_run quotes the total."
+parameters:
+  - name: items
+    type: string
+    required: true
+    label:
+      en_US: "Items"
+      zh_Hans: "条目"
+    human_description:
+      en_US: "1-10 email addresses: a JSON array of {\"email\": \"...\"} objects, or addresses separated by ';' or new lines."
+      zh_Hans: "1-10 email addresses: a JSON array of {\"email\": \"...\"} objects, or addresses separated by ';' or new lines."
+    llm_description: "1-10 email addresses: a JSON array of {\"email\": \"...\"} objects, or addresses separated by ';' or new lines."
+    form: llm
+  - name: dry_run
+    type: boolean
+    required: false
+    label:
+      en_US: "Dry run"
+      zh_Hans: "仅报价"
+    human_description:
+      en_US: "Quote only: returns the exact price and charges nothing."
+      zh_Hans: "Quote only: returns the exact price and charges nothing."
+    llm_description: "Quote only: returns the exact price and charges nothing."
+    form: llm
+extra:
+  python:
+    source: tools/enrich_email_batch.py

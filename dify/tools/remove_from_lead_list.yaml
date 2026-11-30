@@ -1,0 +1,48 @@
+identity:
+  name: remove_from_lead_list
+  author: loice
+  label:
+    en_US: "Remove people from a list"
+    zh_Hans: "从列表中移除"
+description:
+  human:
+    en_US: "Removes people from a lead list (only the membership)."
+    zh_Hans: "从列表中移除"
+  llm: "Removes people from a lead list (only the membership): member_ids are row ids from get_results on \"list:<id>\". Ask the user first, then pass confirm: true. Free. Several values: separate them with ';' or new lines, or pass a JSON array."
+parameters:
+  - name: list_id
+    type: string
+    required: true
+    label:
+      en_US: "List ID"
+      zh_Hans: "列表 ID"
+    human_description:
+      en_US: "The lead list's id (list_lead_lists)."
+      zh_Hans: "The lead list's id (list_lead_lists)."
+    llm_description: "The lead list's id (list_lead_lists)."
+    form: llm
+  - name: member_ids
+    type: string
+    required: true
+    label:
+      en_US: "Member IDs"
+      zh_Hans: "成员 ID"
+    human_description:
+      en_US: "Row ids from get_results on \"list:<id>\" (1-500). Several values: separate them with ';' or new lines, or pass a JSON array."
+      zh_Hans: "Row ids from get_results on \"list:<id>\" (1-500). Several values: separate them with ';' or new lines, or pass a JSON array."
+    llm_description: "Row ids from get_results on \"list:<id>\" (1-500). Several values: separate them with ';' or new lines, or pass a JSON array."
+    form: llm
+  - name: confirm
+    type: boolean
+    required: false
+    label:
+      en_US: "Confirm"
+      zh_Hans: "确认"
+    human_description:
+      en_US: "Pass true only after the user said yes to this change."
+      zh_Hans: "Pass true only after the user said yes to this change."
+    llm_description: "Pass true only after the user said yes to this change."
+    form: llm
+extra:
+  python:
+    source: tools/remove_from_lead_list.py

@@ -8,7 +8,7 @@ description:
   human:
     en_US: "A person's LinkedIn profile from their name and employer."
     zh_Hans: "查找 LinkedIn 资料"
-  llm: "Finds a person's LinkedIn profile from their name and employer. Accepts the first profile result only when it STATES both the name and the company; otherwise not found, never a look-alike. Billed per completed search (live price in get_account); a provider outage is free."
+  llm: "Finds a person's LinkedIn profile from their name and employer. Accepts the first profile result only when it STATES both the name and the company; otherwise not found, never a look-alike. Billed per completed search (live price in get_account); a provider outage is free. If it answers `searching`, call again with the same arguments after retry_after_seconds. For several people use find_linkedin_profile_batch."
 parameters:
   - name: first_name
     type: string

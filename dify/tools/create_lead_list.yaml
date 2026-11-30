@@ -1,0 +1,37 @@
+identity:
+  name: create_lead_list
+  author: loice
+  label:
+    en_US: "Create a lead list"
+    zh_Hans: "创建潜在客户列表"
+description:
+  human:
+    en_US: "Creates an empty lead list."
+    zh_Hans: "创建潜在客户列表"
+  llm: "Creates an empty lead list (fill it with add_to_lead_list). A name in use answers list_name_taken. Free."
+parameters:
+  - name: name
+    type: string
+    required: true
+    label:
+      en_US: "Name"
+      zh_Hans: "名称"
+    human_description:
+      en_US: "The new list's name."
+      zh_Hans: "The new list's name."
+    llm_description: "The new list's name."
+    form: llm
+  - name: description
+    type: string
+    required: false
+    label:
+      en_US: "Description"
+      zh_Hans: "描述"
+    human_description:
+      en_US: "Optional description."
+      zh_Hans: "Optional description."
+    llm_description: "Optional description."
+    form: llm
+extra:
+  python:
+    source: tools/create_lead_list.py

@@ -1,0 +1,26 @@
+identity:
+  name: get_lead_list
+  author: loice
+  label:
+    en_US: "Read a lead list"
+    zh_Hans: "读取潜在客户列表"
+description:
+  human:
+    en_US: "One lead list: name, description, owner, dates, counts."
+    zh_Hans: "读取潜在客户列表"
+  llm: "Reads one lead list: name, description, owner, dates, archived, counts. Free. Its people: get_results with handle \"list:<id>\"."
+parameters:
+  - name: list_id
+    type: string
+    required: true
+    label:
+      en_US: "List ID"
+      zh_Hans: "列表 ID"
+    human_description:
+      en_US: "The lead list's id (list_lead_lists)."
+      zh_Hans: "The lead list's id (list_lead_lists)."
+    llm_description: "The lead list's id (list_lead_lists)."
+    form: llm
+extra:
+  python:
+    source: tools/get_lead_list.py
